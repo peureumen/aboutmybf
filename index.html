@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website of Joema Ivan T. Navo, Grade 12 ICT Student (12 ICT - JOHN).">
+  <meta property="og:title" content="Joema Ivan T. Navo - ICT Student Portfolio">
+  <meta property="og:description" content="Personal portfolio showcasing skills, education, and web development projects by Joema Ivan T. Navo.">
+  <meta property="og:url" content="https://peureumen.github.io/aboutmybf/">
+  <meta property="og:type" content="website">
   <title>Joema Ivan T. Navo - Portfolio</title>
 
-  <!-- Poppins font from Google Fonts -->
+  <!-- Simple Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -23,26 +28,27 @@
     body {
       font-family: 'Poppins', Arial, sans-serif;
       background-color: #141414;
-      color: #f2f2f2;
+      color: #f5f5f5;
       line-height: 1.6;
       width: 100%;
+      overflow-x: hidden;
     }
 
-    /* Simple centered container for content */
+    /* Centered page container */
     .container {
       width: 90%;
       max-width: 1000px;
       margin: 0 auto;
     }
 
-    /* Top Navigation Bar */
+    /* Navigation Bar */
     nav {
       background-color: #1f1f1f;
-      border-bottom: 2px solid #e65100;
-      padding: 15px 0;
+      border-bottom: 2px solid #d84315;
+      padding: 14px 0;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
     }
 
     .nav-box {
@@ -50,7 +56,6 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
     }
 
     .logo {
@@ -60,15 +65,27 @@
       text-decoration: none;
     }
 
+    /* Mobile Menu Button (hidden on desktop) */
+    .menu-btn {
+      display: none;
+      background-color: #d84315;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
     .nav-links {
       list-style: none;
       display: flex;
       gap: 20px;
-      flex-wrap: wrap;
     }
 
     .nav-links a {
-      color: #ffffff;
+      color: #f5f5f5;
       text-decoration: none;
       font-size: 15px;
     }
@@ -78,12 +95,12 @@
       text-decoration: underline;
     }
 
-    /* Hero Banner */
+    /* Hero Section */
     header {
       background-color: #d84315;
       color: #ffffff;
       padding: 60px 0;
-      border-bottom: 4px solid #141414;
+      border-bottom: 3px solid #141414;
     }
 
     .hero-box {
@@ -91,29 +108,27 @@
       align-items: center;
       justify-content: space-between;
       gap: 30px;
-      flex-wrap: wrap;
     }
 
     .hero-text {
       flex: 1;
-      min-width: 280px;
     }
 
-    .hero-text .section-tag {
+    .section-badge {
+      display: inline-block;
+      background-color: #141414;
+      color: #ff6d00;
       font-size: 14px;
       font-weight: 600;
-      background-color: #141414;
-      color: #ff8a50;
-      display: inline-block;
-      padding: 4px 10px;
-      margin-bottom: 12px;
+      padding: 4px 12px;
       border-radius: 4px;
+      margin-bottom: 12px;
     }
 
     .hero-text h1 {
       font-size: 36px;
       line-height: 1.2;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-text h2 {
@@ -133,7 +148,7 @@
       display: inline-block;
       background-color: #141414;
       color: #ffffff;
-      padding: 10px 20px;
+      padding: 12px 22px;
       text-decoration: none;
       font-size: 15px;
       font-weight: 600;
@@ -146,7 +161,7 @@
       color: #141414;
     }
 
-    /* Simple Student Photo Box */
+    /* Profile Photo Box */
     .photo-box {
       width: 240px;
       background-color: #1f1f1f;
@@ -171,38 +186,43 @@
       color: #cccccc;
     }
 
-    /* General Sections */
+    /* Content Sections */
     section {
       padding: 55px 0;
-      border-bottom: 1px solid #2a2a2a;
+      border-bottom: 1px solid #333333;
     }
 
     .section-title {
       font-size: 26px;
       color: #ff6d00;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       border-left: 4px solid #ff6d00;
       padding-left: 12px;
     }
 
-    /* About & Achievements Layout */
+    /* Two-column Grid for Desktop */
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 25px;
+      gap: 24px;
     }
 
     .card {
       background-color: #1f1f1f;
       border: 1px solid #333333;
-      padding: 20px;
+      padding: 22px;
       border-radius: 6px;
     }
 
     .card h3 {
-      color: #ff8a50;
+      color: #ff6d00;
       font-size: 18px;
       margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #dddddd;
     }
 
     .card ul {
@@ -215,11 +235,12 @@
       color: #dddddd;
     }
 
-    /* Skills Section */
+    /* Skills Grid */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .skill-item {
@@ -232,11 +253,11 @@
       font-weight: 600;
     }
 
-    /* Education Section */
+    /* Education Items */
     .edu-item {
       background-color: #1f1f1f;
       border: 1px solid #333333;
-      border-left: 4px solid #e65100;
+      border-left: 4px solid #d84315;
       padding: 16px 20px;
       margin-bottom: 15px;
       border-radius: 5px;
@@ -244,7 +265,7 @@
 
     .edu-item .year {
       font-size: 13px;
-      color: #ff8a50;
+      color: #ff6d00;
       font-weight: 600;
     }
 
@@ -253,7 +274,12 @@
       margin-top: 4px;
     }
 
-    /* Projects Section */
+    .edu-item p {
+      font-size: 14px;
+      color: #cccccc;
+    }
+
+    /* Projects Grid */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -274,10 +300,10 @@
     }
 
     .project-card .tag {
-      font-size: 13px;
-      color: #ff8a50;
-      margin-bottom: 10px;
       display: block;
+      font-size: 13px;
+      color: #ff6d00;
+      margin-bottom: 10px;
     }
 
     .project-card p {
@@ -285,41 +311,50 @@
       color: #cccccc;
     }
 
-    /* Contact Section */
+    /* Contact Details & Form */
     .contact-details p {
       margin-bottom: 12px;
       font-size: 15px;
     }
 
     .contact-details strong {
-      color: #ff8a50;
+      color: #ff6d00;
+    }
+
+    .contact-details a {
+      color: #f5f5f5;
+      text-decoration: underline;
+    }
+
+    .contact-details a:hover {
+      color: #ff6d00;
     }
 
     form label {
       display: block;
       font-size: 14px;
-      margin-bottom: 5px;
       margin-top: 12px;
+      margin-bottom: 5px;
     }
 
     form input,
     form textarea {
       width: 100%;
-      padding: 10px;
+      padding: 12px;
       background-color: #141414;
-      border: 1px solid #444444;
+      border: 1px solid #333333;
       color: #ffffff;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 15px;
       border-radius: 4px;
     }
 
     form button {
-      margin-top: 15px;
-      background-color: #e65100;
+      margin-top: 16px;
+      background-color: #d84315;
       color: #ffffff;
       border: none;
-      padding: 10px 22px;
+      padding: 12px 22px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
@@ -330,39 +365,119 @@
       background-color: #ff6d00;
     }
 
+    .form-status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #ff6d00;
+      font-weight: 600;
+    }
+
     /* Footer */
     footer {
       background-color: #0e0e0e;
       text-align: center;
-      padding: 20px 0;
+      padding: 22px 0;
       font-size: 14px;
       color: #999999;
     }
 
-    /* Responsive adjustments for mobile */
+    /* =========================================
+       MOBILE VIEW (Screens 768px and smaller)
+       ========================================= */
     @media (max-width: 768px) {
+      /* Show mobile menu button */
+      .menu-btn {
+        display: block;
+      }
+
+      /* Stack navigation links vertically when opened */
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin-top: 12px;
+        border-top: 1px solid #333333;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 12px 4px;
+        border-bottom: 1px solid #2a2a2a;
+      }
+
+      /* Stack Hero section: Photo on top, text centered below */
+      header {
+        padding: 40px 0;
+      }
+
+      .hero-box {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .photo-box {
+        width: 190px;
+        margin: 0 auto;
+      }
+
+      .photo-box img {
+        height: 190px;
+      }
+
+      .hero-text h1 {
+        font-size: 28px;
+      }
+
+      .hero-text h2 {
+        font-size: 18px;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Make hero button full-width for easy tapping */
+      .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Convert 2-column grids into 1-column stacked layouts */
       .two-col,
       .projects-grid {
         grid-template-columns: 1fr;
       }
 
+      /* Convert 4-column skills grid into 2 columns on phones */
       .skills-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .hero-text h1 {
-        font-size: 28px;
+      /* Make submit button full-width on mobile */
+      form button {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- Navigation Bar -->
   <nav>
     <div class="container nav-box">
       <a href="#home" class="logo">Joema Navo</a>
-      <ul class="nav-links">
+
+      <!-- Mobile Menu Toggle Button -->
+      <button type="button" class="menu-btn" id="menuBtn">Menu</button>
+
+      <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -377,177 +492,183 @@
   <header id="home">
     <div class="container hero-box">
       <div class="hero-text">
-        <span class="section-tag">12 ICT - JOHN</span>
+        <span class="section-badge">12 ICT - JOHN</span>
         <h1>JOEMA IVAN T. NAVO</h1>
         <h2>Grade 12 ICT Student</h2>
         <p>
-          Welcome to my personal portfolio website. I am learning web development, programming, and computer systems to build helpful projects.
+          Welcome to my personal portfolio website. I am learning web development, programming, and computer systems to contribute to real-world projects.
         </p>
         <a href="#projects" class="btn">View My Projects</a>
       </div>
 
+      <!-- Profile Photo Box -->
       <div class="photo-box">
         <img
           src="img/joema.jpg"
           alt="Joema Ivan T. Navo"
-          onerror="this.onerror=null; this.src='https://placehold.co/240x240/2c2c2c/ff8a50?text=Joema+Photo';"
+          onerror="this.onerror=null; this.src='https://placehold.co/240x240/2c2c2c/ff6d00?text=Joema+Navo';"
         >
         <span>Joema Ivan T. Navo</span>
       </div>
     </div>
   </header>
 
-  <!-- About Me Section -->
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
+  <main>
+    <!-- About Me & Achievements Section -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
 
-      <div class="two-col">
-        <div class="card">
-          <h3>Who I Am</h3>
-          <p style="font-size: 14px; color: #dddddd;">
-            I am a Grade 12 ICT student with a strong interest in technology, problem-solving, and creative innovation. I am eager to learn, collaborate, and improve my skills in web development, programming, and computer systems. I aim to use my knowledge and skills to contribute to real-world projects and build a better future in the field of ICT.
-          </p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Personal Profile</h3>
+            <p>
+              I am a Grade 12 ICT student with a strong interest in technology, problem-solving, and creative innovation. I am eager to learn, collaborate, and improve my skills in web development, programming, and computer systems. I aim to use my knowledge and skills to contribute to real-world projects and build a better future in the field of ICT.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Achievements &amp; Interests (Throughout S.Y.)</h3>
+            <ul>
+              <li>Consistent Honor Student (HS/SHS)</li>
+              <li>Completed Online Courses (HTML, CSS, JavaScript)</li>
+              <li>Interested in Web Development, UI/UX, and Game Development</li>
+              <li>Playing games, watching tech content, and exploring new tools</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Expertise Section -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills &amp; Expertise</h2>
+
+        <div class="skills-grid">
+          <div class="skill-item">HTML5</div>
+          <div class="skill-item">CSS3 (Basic)</div>
+          <div class="skill-item">JavaScript (Basic)</div>
+          <div class="skill-item">PHP (Basic)</div>
+          <div class="skill-item">MySQL (Basic)</div>
+          <div class="skill-item">VS Code / Notepad++</div>
+          <div class="skill-item">Git / Github (Basic)</div>
+          <div class="skill-item">Windows / Google Chrome</div>
         </div>
 
         <div class="card">
-          <h3>Achievements &amp; Interests</h3>
+          <h3>Expertise (Beginner - Intermediate)</h3>
           <ul>
-            <li>Consistent Honor Student (HS/SHS)</li>
-            <li>Completed Online Courses (HTML, CSS, JavaScript)</li>
-            <li>Interested in Web Development, UI/UX, and Game Development</li>
-            <li>Playing games, watching tech content, and exploring new tools</li>
+            <li>Web Development (HTML, CSS, JS)</li>
+            <li>Database Management</li>
+            <li>Computer Troubleshooting</li>
+            <li>UI/UX Design (Basic)</li>
+            <li>System Analysis &amp; Design</li>
+            <li>Time Management</li>
+            <li>Teamwork &amp; Communication</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills & Expertise Section -->
-  <section id="skills">
-    <div class="container">
-      <h2 class="section-title">Skills &amp; Expertise</h2>
+    <!-- Education Section -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
 
-      <div class="skills-grid" style="margin-bottom: 25px;">
-        <div class="skill-item">HTML5</div>
-        <div class="skill-item">CSS3 (Basic)</div>
-        <div class="skill-item">JavaScript (Basic)</div>
-        <div class="skill-item">PHP (Basic)</div>
-        <div class="skill-item">MySQL (Basic)</div>
-        <div class="skill-item">VS Code / Notepad++</div>
-        <div class="skill-item">Git / Github (Basic)</div>
-        <div class="skill-item">Windows / Google Chrome</div>
-      </div>
-
-      <div class="card">
-        <h3>Areas of Expertise (Beginner - Intermediate)</h3>
-        <ul>
-          <li>Web Development (HTML, CSS, JS)</li>
-          <li>Database Management</li>
-          <li>Computer Troubleshooting</li>
-          <li>UI/UX Design (Basic)</li>
-          <li>System Analysis &amp; Design</li>
-          <li>Time Management, Teamwork &amp; Communication</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education Section -->
-  <section id="education">
-    <div class="container">
-      <h2 class="section-title">Education</h2>
-
-      <div class="edu-item">
-        <span class="year">2025 - 2027 (Present)</span>
-        <h3>Golden Minds Colleges - Pandi</h3>
-        <p style="font-size: 14px; color: #cccccc;">Senior High School - Grade 12 ICT (12 ICT - JOHN)</p>
-      </div>
-
-      <div class="edu-item">
-        <span class="year">2021 - 2025</span>
-        <h3>Virginia Ramirez Cruz - NHS</h3>
-        <p style="font-size: 14px; color: #cccccc;">Junior High School</p>
-      </div>
-
-      <div class="edu-item">
-        <span class="year">2017 - 2021</span>
-        <h3>Matias B. Salvador Memorial ES</h3>
-        <p style="font-size: 14px; color: #cccccc;">Elementary School</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">Relevant Projects</h2>
-
-      <div class="projects-grid">
-        <div class="project-card">
-          <h3>Yuhan's Karinderya</h3>
-          <span class="tag">Food Ordering System (Web-based)</span>
-          <p>A web-based ordering system made for a local karinderya so customers can view meals and place orders.</p>
+        <div class="edu-item">
+          <span class="year">2025 - 2027 (Present)</span>
+          <h3>Golden Minds Colleges - Pandi</h3>
+          <p>Senior High School - Grade 12 ICT (12 ICT - JOHN)</p>
         </div>
 
-        <div class="project-card">
-          <h3>Login / Logout / Signup Page</h3>
-          <span class="tag">Web-based System</span>
-          <p>A basic user authentication page with account registration, login validation, and logout function.</p>
+        <div class="edu-item">
+          <span class="year">2021 - 2025</span>
+          <h3>Virginia Ramirez Cruz - NHS</h3>
+          <p>Junior High School</p>
         </div>
 
-        <div class="project-card">
-          <h3>CodeQuest</h3>
-          <span class="tag">Interactive Game System (Progressive Web-App)</span>
-          <p>An interactive web app game created to help practice coding concepts and logical problem-solving.</p>
-        </div>
-
-        <div class="project-card">
-          <h3>Youtube Mockup Page</h3>
-          <span class="tag">Video Streaming Layout (Web-based)</span>
-          <p>A practice front-end layout inspired by YouTube with a search header, sidebar, and video cards.</p>
-        </div>
-
-        <div class="project-card">
-          <h3>Facebook Login Page</h3>
-          <span class="tag">Web-based Layout</span>
-          <p>A simple recreation of the Facebook login screen built using HTML and CSS to practice form alignment.</p>
+        <div class="edu-item">
+          <span class="year">2017 - 2021</span>
+          <h3>Matias B. Salvador Memorial ES</h3>
+          <p>Elementary School</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-title">Contact Me</h2>
+    <!-- Relevant Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Relevant Projects</h2>
 
-      <div class="two-col">
-        <div class="card contact-details">
-          <h3>My Contact Information</h3>
-          <p><strong>Phone:</strong> 0956-386-0394</p>
-          <p><strong>Email:</strong> joemanavo88@gmail.com</p>
-          <p><strong>Address:</strong> 037 Pinagkuartelan, Pandi</p>
-        </div>
+        <div class="projects-grid">
+          <div class="project-card">
+            <h3>Yuhan's Karinderya</h3>
+            <span class="tag">Food Ordering System (Web-based)</span>
+            <p>A web-based food ordering system built for a local karinderya so customers can browse meals and order easily.</p>
+          </div>
 
-        <div class="card">
-          <h3>Send a Message</h3>
-          <form id="contactForm">
-            <label for="name">Name:</label>
-            <input type="text" id="name" required>
+          <div class="project-card">
+            <h3>Login / Logout / Signup Page</h3>
+            <span class="tag">Web-based</span>
+            <p>A user account system featuring registration, login validation, and logout functionality.</p>
+          </div>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" required>
+          <div class="project-card">
+            <h3>CodeQuest</h3>
+            <span class="tag">Interactive Game System (Progressive Web-App)</span>
+            <p>An interactive progressive web-app game designed to practice coding logic and problem-solving.</p>
+          </div>
 
-            <label for="message">Message:</label>
-            <textarea id="message" rows="4" required></textarea>
+          <div class="project-card">
+            <h3>Youtube Mockup Page</h3>
+            <span class="tag">Video Streaming Layout (Web-based)</span>
+            <p>A front-end video streaming page layout featuring a search bar, navigation, and video grid.</p>
+          </div>
 
-            <button type="submit">Send Message</button>
-          </form>
+          <div class="project-card">
+            <h3>Facebook Login Page</h3>
+            <span class="tag">Web-based</span>
+            <p>A clean recreation of the Facebook login page built with HTML and CSS to practice form layout.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+
+        <div class="two-col">
+          <div class="card contact-details">
+            <h3>Contact Information</h3>
+            <p><strong>Phone:</strong> 0956-386-0394</p>
+            <p><strong>Email:</strong> joemanavo88@gmail.com</p>
+            <p><strong>Address:</strong> 037 Pinagkuartelan, Pandi</p>
+            <p><strong>Website:</strong> <a href="https://peureumen.github.io/aboutmybf/" target="_blank" rel="noopener">peureumen.github.io/aboutmybf</a></p>
+          </div>
+
+          <div class="card">
+            <h3>Send a Message</h3>
+            <form id="contactForm">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="Enter your name" required>
+
+              <label for="email">Your Email</label>
+              <input type="email" id="email" placeholder="Enter your email" required>
+
+              <label for="message">Message</label>
+              <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
+
+              <button type="submit">Send Message</button>
+              <p class="form-status" id="formStatus"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer>
@@ -556,15 +677,33 @@
     </div>
   </footer>
 
-  <!-- Basic JavaScript -->
+  <!-- Beginner-Friendly JavaScript -->
   <script>
-    const form = document.getElementById('contactForm');
+    // 1. Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
 
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
+    menuBtn.addEventListener('click', function() {
+      navLinks.classList.toggle('show');
+    });
+
+    // Close mobile menu when a link is clicked
+    const links = navLinks.querySelectorAll('a');
+    for (let i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function() {
+        navLinks.classList.remove('show');
+      });
+    }
+
+    // 2. Simple Contact Form Confirmation
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', function(event) {
+      event.preventDefault();
       const senderName = document.getElementById('name').value;
-      alert('Thank you, ' + senderName + '! Your message has been sent.');
-      form.reset();
+      formStatus.textContent = 'Thank you, ' + senderName + '! Your message has been received.';
+      contactForm.reset();
     });
   </script>
 
